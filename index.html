@@ -547,7 +547,7 @@ var NUM = [
     e:"7.4 million — a record. The previous year was about 6.5 million, and the Oide Wiesn alone drew 447,000 paying visitors.",
     s:"Landeshauptstadt München, preliminary final report, 04.10.2026." },
   { q:"How many people attend the Bayreuth Festival in a year?", h:"Roughly six weeks, one opera house.",
-    lo:10, hi:500, step:5, val:50, fmt:function(v){ return Math.round(v).toLocaleString("en-GB") + " visitors"; },
+    lo:10, hi:500, step:5, val:50, fmt:function(v){ return Math.round(v*1000).toLocaleString("en-GB") + " visitors"; },
     e:"About 50,000 — roughly 0.7 % of the Oktoberfest's attendance. And yet the festival defines this city's name, its international reputation and its summer economy. Visitor numbers are a weak proxy for what an event is worth to a place.",
     s:"Bayreuther Festspiele, Magazin 2026." },
   { q:"Gross tourism turnover for the city of Bayreuth in a year?", h:"The whole city, not only the festival weeks. 2023 data.",
