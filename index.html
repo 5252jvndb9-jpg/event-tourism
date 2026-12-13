@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event Tourism and Urban Planning — Seminar Companion</title>
+<style>
+  :root{
+    --navy:#15365A; --navy-d:#0E2235; --navy-l:#1E4570;
+    --gold:#C8872B; --gold-l:#FDF4E6; --gold-b:#E3BE82;
+    --teal:#2E7D7B; --brick:#A33B2A; --blue:#4F86B5;
+    --ink:#22303E; --muted:#6E7D8C; --line:#DFE6EE; --bg:#F4F7FA;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+  header{background:var(--navy-d);color:#fff;padding:22px 16px 18px;margin-bottom:18px}
+  header .inner{max-width:760px;margin:0 auto}
+  header .kick{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;margin:0 0 6px}
+  header h1{font-size:21px;line-height:1.25;margin:0 0 6px;font-weight:700}
+  header p{margin:0;font-size:13px;color:#AFC0D2}
+
+  nav{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:22px}
+  nav button{
+    font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:var(--navy);
+  }
+  nav button .n{display:block;font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:3px}
+  nav button[aria-current="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  nav button[aria-current="true"] .n{color:var(--gold)}
+
+  section{display:none}
+  section.on{display:block;animation:f .18s ease}
+  @keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  h2{font-size:20px;margin:0 0 4px;color:var(--navy)}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+  .q{font-size:17px;font-weight:700;line-height:1.35;color:var(--navy);margin:0 0 4px}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+
+  .opts{display:grid;gap:8px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{
+    font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:12px 12px;border-radius:10px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);text-align:left;width:100%;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:var(--navy);background:#EEF2F7}
+  .opt.ok{border-color:var(--teal);background:#E8F3F2;color:#1C564F}
+  .opt.no{border-color:var(--brick);background:#F7E9E6;color:#7E2A1D}
+
+  .reveal{display:none;margin-top:12px;padding:13px;border-radius:10px;background:var(--gold-l);border:1px solid var(--gold-b);font-size:14px;line-height:1.5}
+  .reveal.on{display:block}
+  .reveal b{color:#6B4A12}
+  .src{display:block;margin-top:8px;font-size:11.5px;color:#8A7550;font-style:italic;line-height:1.4}
+
+  .bars{margin-top:14px;display:grid;gap:9px}
+  .bar{font-size:13px}
+  .bar .lab{display:flex;justify-content:space-between;margin-bottom:3px;font-weight:600;color:var(--navy)}
+  .bar .track{height:22px;border-radius:6px;background:#E6ECF3;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+  .prog{font-size:12.5px;color:var(--muted);margin:0 0 10px;font-weight:600;letter-spacing:.03em}
+  .navrow{display:flex;gap:9px;margin-top:4px}
+  .btn{font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;border-radius:10px;padding:12px 16px;border:0;background:var(--navy);color:#fff;flex:1}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  .slider{width:100%;margin:14px 0 4px;accent-color:var(--gold)}
+  .val{font-size:26px;font-weight:800;color:var(--navy);text-align:center;margin:2px 0 0}
+  .rng{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+
+  .score{background:var(--navy);color:#fff;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px}
+  .score .big{font-size:32px;font-weight:800;color:var(--gold);line-height:1.1}
+  .score p{margin:6px 0 0;font-size:14px;color:#C6D5E5}
+
+  .timer{background:var(--navy);color:#fff;border-radius:14px;padding:18px;text-align:center;margin-bottom:14px}
+  .timer .clock{font-size:52px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+  .timer.warn .clock{color:#F0B860}
+  .timer.done .clock{color:#F2A08F}
+  .timer .row{display:flex;gap:8px;margin-top:12px}
+  .timer .row button{flex:1;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:9px;padding:11px;cursor:pointer;background:var(--gold);color:#2A1B06}
+  .timer .row button.sec{background:#2A4766;color:#fff}
+
+  .grp{border-left:4px solid var(--gold);padding-left:12px;margin-bottom:14px}
+  .grp h4{margin:0 0 3px;font-size:16px;color:var(--navy)}
+  .grp p{margin:0;font-size:14px;color:var(--ink)}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.1em;font-weight:700;padding:3px 8px;border-radius:20px;color:#fff;margin-bottom:6px}
+
+  label.fl{display:block;font-size:12px;letter-spacing:.06em;font-weight:700;color:var(--muted);margin:12px 0 4px}
+  textarea{width:100%;min-height:68px;font:inherit;font-size:14px;padding:10px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;background:#fff;color:var(--ink)}
+  textarea:focus{outline:none;border-color:var(--gold)}
+  .saved{font-size:11.5px;color:var(--teal);font-weight:600;height:14px;margin-top:4px}
+
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:10px;overflow:hidden}
+  details summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:15px;color:var(--navy);list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";float:right;color:var(--gold);font-size:19px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 16px 16px;font-size:14px;line-height:1.55}
+  details .body b{color:var(--navy)}
+
+  ul.src-list{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;color:#4A5A6A}
+  ul.src-list li{margin-bottom:7px}
+
+  footer{text-align:center;font-size:11.5px;color:var(--muted);padding:26px 16px 0;line-height:1.6}
+  @media (max-width:420px){ nav{grid-template-columns:1fr} .opts.two{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <p class="kick">C-2-2 EVENT MANAGEMENT · PRESENTATION 7</p>
+  <h1>Event Tourism &amp; Urban Planning</h1>
+  <p>Seminar companion — keep this open during the session</p>
+</div></header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+
+  <!-- ============================================ 1 -->
+  <section id="s1">
+    <h2>Your verdict</h2>
+    <p class="sub">Answer first. We will show you what really happened.</p>
+    <div class="card">
+      <p class="q">“Should the city of Munich bid for the Olympic and Paralympic Summer Games in 2036, 2040 or 2044?”</p>
+      <p class="hint">This is the wording 1.1 million eligible voters in Munich saw on their ballot paper on 26 October 2025.</p>
+      <div class="opts two">
+        <button class="opt" data-v="yes">Yes, bid</button>
+        <button class="opt" data-v="no">No, do not bid</button>
+      </div>
+      <div class="reveal" id="r1">
+        <b>What actually happened.</b>
+        <div class="bars">
+          <div class="bar"><div class="lab"><span>Munich, 26 Oct 2025 — yes</span><span>66.4 %</span></div><div class="track"><div class="fill" style="background:var(--teal);width:0" data-w="66.4"></div></div></div>
+          <div class="bar"><div class="lab"><span>Munich, 10 Nov 2013 — yes (2022 Winter Games)</span><span>47.9 %</span></div><div class="track"><div class="fill" style="background:var(--blue);width:0" data-w="47.9"></div></div></div>
+          <div class="bar"><div class="lab"><span>Hamburg, 31 May 2026 — yes</span><span>45.1 %</span></div><div class="track"><div class="fill" style="background:var(--brick);width:0" data-w="45.1"></div></div></div>
+        </div>
+        <p style="margin:12px 0 0">Munich voted yes on a record turnout of 42 % — 305,349 to 154,359. Twelve years earlier the same city had rejected a Winter Games bid, with 52.1 % voting no. Hamburg said no for the second time after 2015 and withdrew its candidacy the same evening.</p>
+        <p style="margin:10px 0 0"><b>On 26 September 2026 the DOSB chose Munich as Germany's candidate</b> with 64.91 % — 91 votes against 50 for Cologne/Rhine-Ruhr.</p>
+        <span class="src">Landeshauptstadt München, official final result, 30.10.2025 · Abendzeitung/dpa, 10.11.2013 · Sportschau/NDR and ZDF, 31.05.2026 · DOSB, 26.09.2026.</span>
+      </div>
+    </div>
+    <div class="card" id="keep1" style="display:none">
+      <p style="margin:0;font-size:14.5px"><b>Keep your answer in mind.</b> We come back to it at the end of the session — and we will ask whether anyone has changed their mind.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 2 -->
+  <section id="s2">
+    <h2>Sort the legacy</h2>
+    <p class="sub">Eight real outcomes. Place each one in Preuss's Legacy Cube.</p>
+    <p class="prog" id="p2"></p>
+    <div class="card" id="c2">
+      <p class="q" id="q2"></p>
+      <p class="hint" id="h2"></p>
+      <div id="ax2"></div>
+      <div class="reveal" id="r2"></div>
+      <div class="navrow"><button class="btn" id="n2">Check</button></div>
+    </div>
+  </section>
+
+  <!-- ============================================ 3 -->
+  <section id="s3">
+    <h2>Reuse or ruin?</h2>
+    <p class="sub">Six venues. What happened to each one after the event?</p>
+    <p class="prog" id="p3"></p>
+    <div class="card" id="c3">
+      <p class="q" id="q3"></p>
+      <p class="hint" id="h3"></p>
+      <div class="opts" id="o3"></div>
+      <div class="reveal" id="r3"></div>
+      <div class="navrow"><button class="btn" id="n3" disabled>Next</button></div>
+    </div>
+  </section>
+
+  <!-- ============================================ 4 -->
+  <section id="s4">
+    <h2>Guess the number</h2>
+    <p class="sub">Two Bavarian hallmark events. Move the slider, then reveal.</p>
+    <p class="prog" id="p4"></p>
+    <div class="card" id="c4">
+      <p class="q" id="q4"></p>
+      <p class="hint" id="h4"></p>
+      <p class="val" id="v4"></p>
+      <input class="slider" type="range" id="sl4">
+      <div class="rng"><span id="lo4"></span><span id="hi4"></span></div>
+      <div class="reveal" id="r4"></div>
+      <div class="navrow"><button class="btn" id="n4">Reveal</button></div>
+    </div>
+  </section>
+
+  <!-- ============================================ 5 -->
+  <section id="s5">
+    <h2>Case study — Munich 2036</h2>
+    <p class="sub">Three groups · 5 minutes of group work</p>
+
+    <div class="timer" id="tm">
+      <div class="clock" id="clock">5:00</div>
+      <div class="row">
+        <button id="tstart">Start</button>
+        <button id="treset" class="sec">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>The situation</h3>
+      <p style="margin:0;font-size:14.5px">Munich is Germany's candidate for the Summer Games in 2036, 2040 or 2044. Around 90 % of the venues already exist, most of them from 1972. The real building project is the Olympic Village and a new quarter in the north-east — up to roughly 11,500 flats on about 600 hectares of mostly agricultural land, with land ownership unresolved and no transport connection yet. You advise the city.</p>
+      <span class="src">Landeshauptstadt München bid concept · DOSB evaluation, September 2026 · dpa, “Olympia in München: Wer profitiert und wer zahlt?”, 2026.</span>
+    </div>
+
+    <div class="card">
+      <h3>Your group</h3>
+      <div class="opts" id="gpick"></div>
+      <div id="gbrief"></div>
+    </div>
+
+    <div class="card">
+      <h3>Your three answers</h3>
+      <p class="hint" style="margin-bottom:0">The two measures have to work together. That is the point of the exercise.</p>
+      <label class="fl">1 · URBAN-PLANNING MEASURE</label>
+      <textarea id="t1" placeholder="What would you build, protect, secure or require?"></textarea>
+      <label class="fl">2 · EVENT-TOURISM MEASURE</label>
+      <textarea id="t2" placeholder="Who comes, how many, when — and how do you manage it?"></textarea>
+      <label class="fl">3 · YOUR RED LINE</label>
+      <textarea id="t3" placeholder="What would you refuse to do, even if it helped your group?"></textarea>
+      <p class="saved" id="savemsg"></p>
+    </div>
+
+    <div class="card" style="background:var(--gold-l);border-color:var(--gold-b)">
+      <p style="margin:0;font-size:14.5px"><b>Before you present, check one thing:</b> can you say who pays for each of your measures? That is the question we will ask you.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 6 -->
+  <section id="s6">
+    <h2>Our answer</h2>
+    <p class="sub">Open these only after the groups have presented.</p>
+
+    <details><summary>Group 1 · Visitors</summary><div class="body">
+      <p><b>Planning.</b> Use the dispersed venue structure deliberately: 76 % of venues already lie within 16 km of the planned village, so spread arrivals across the region and make the S-Bahn the primary access mode, as in 1972.</p>
+      <p><b>Tourism.</b> Apply the Oktoberfest's capacity-management toolkit from day one — off-peak steering of the kind used in the 2026 “How to Wiesn” campaign, and published carrying capacities per district.</p>
+      <p><b>Red line.</b> No visitor-number target as a success metric. Maximising visitors is precisely how a city arrives at Barcelona 2024.</p>
+    </div></details>
+
+    <details><summary>Group 2 · Investors</summary><div class="body">
+      <p><b>Planning.</b> Secure the land or the development rights in the north-east before the designation. The value uplift on roughly 600 hectares of farmland is the single largest value these Games will create — decide now whether it accrues publicly or privately. This is Müller's fourth symptom, and it is avoidable.</p>
+      <p><b>Tourism.</b> Anchor hotel investment in year-round demand — congress, culture, sport — rather than in three weeks of Games, so the stock is still viable in 2037.</p>
+      <p><b>Red line.</b> No public guarantees for privately operated venues. The planned swimming arena near the airport is privately financed; keep that in writing.</p>
+    </div></details>
+
+    <details><summary>Group 3 · Residents &amp; workforce</summary><div class="body">
+      <p><b>Planning.</b> Fix the affordable share in a binding instrument before the IOC vote — both the percentage and the definition of “affordable”, with a penalty for revision. London went from a promised 50 % to a reported 37 % in the park and 27 % across the wider area. Paris went from a target of around 40 % to roughly 20 %. Assume the same unless something binding says otherwise.</p>
+      <p><b>Tourism.</b> Protect residential housing stock from conversion to short-term lets before the Games, not thirty years later. Barcelona acted in 2024, thirty-two years after its Games.</p>
+      <p><b>Red line.</b> Do not start the village without a funded transport connection. A district of up to 30,000 people without rail is a liability, not a legacy.</p>
+    </div></details>
+
+    <div class="card" style="background:var(--navy);color:#fff;border-color:var(--navy)">
+      <p style="margin:0;font-size:15px"><b style="color:var(--gold)">The common thread.</b> All of these belong in the bid book, not in the delivery plan. Müller's argument is that a city's bargaining power is highest before it wins — and collapses the moment the deadline exists.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 7 -->
+  <section id="s7">
+    <h2>Sources</h2>
+    <p class="sub">Everything used in this app and in the presentation.</p>
+    <div class="card">
+      <h3>Academic literature</h3>
+      <ul class="src-list">
+        <li>Essex, S. &amp; Chalkley, B. (1998). Olympic Games: catalyst of urban change. <i>Leisure Studies</i>, 17(3), 187–206.</li>
+        <li>Getz, D. (2008). Event tourism: definition, evolution, and research. <i>Tourism Management</i>, 29(3), 403–428.</li>
+        <li>Getz, D. &amp; Page, S. J. (2016). Progress and prospects for event tourism research. <i>Tourism Management</i>, 52, 593–631.</li>
+        <li>Jreij, A. (2026). Re-Building the White Elephant: Alpine Spatial Citizenship and the Legacies of Olympic Infrastructure in the Dolomites. <i>International Journal of the Sociology of Leisure</i>, 9(4), 413–432.</li>
+        <li>Kassens-Noor, E. (2016). From ephemeral planning to permanent urbanism. <i>Urban Planning</i>, 1(1), 41–54.</li>
+        <li>Müller, M. (2015). The mega-event syndrome. <i>Journal of the American Planning Association</i>, 81(1), 6–17.</li>
+        <li>Müller, M., Wolfe, S. D., Gaffney, C., Gogishvili, D., Hug, M. &amp; Leick, A. (2021). An evaluation of the sustainability of the Olympic Games. <i>Nature Sustainability</i>, 4(4), 340–348.</li>
+        <li>Preuss, H. (2007). The conceptualisation and measurement of mega sport event legacies. <i>Journal of Sport &amp; Tourism</i>, 12(3–4), 207–228.</li>
+        <li>Preuss, H. (2019). Event legacy framework and measurement. <i>International Journal of Sport Policy and Politics</i>, 11(1), 103–118.</li>
+        <li>Ritchie, J. R. B. (1984). Assessing the impact of hallmark events. <i>Journal of Travel Research</i>, 23(1), 2–11.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Official documents and data</h3>
+      <ul class="src-list">
+        <li>Landeshauptstadt München (30.10.2025). Bürgerentscheid zur Olympiabewerbung — amtliches Endergebnis.</li>
+        <li>Landeshauptstadt München, Referat für Arbeit und Wirtschaft (20.07.2026). Das Oktoberfest als Wirtschaftsfaktor; preliminary final report, 04.10.2026.</li>
+        <li>Deutscher Olympischer Sportbund (26.09.2026). Deutschland geht mit München ins Rennen.</li>
+        <li>Olympiapark München GmbH — company profile and visitor statistics.</li>
+        <li>Bayreuth Marketing &amp; Tourismus GmbH — “Wirtschaftsfaktor Tourismus für Bayreuth” (2023 data), reported by Bayreuther Tagblatt, 2026.</li>
+        <li>Bayreuther Festspiele, Magazin 2026.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Media and reports</h3>
+      <ul class="src-list">
+        <li>Sportschau/NDR and ZDF (31.05.2026) on the Hamburg referendum; Abendzeitung/dpa (10.11.2013) on the 2013 referendums.</li>
+        <li>Bloomberg (2024) and The Big Issue (2024) on London 2012 affordable housing.</li>
+        <li>France 24 (2025), IOC (2026) and Hyphen (2025) on Paris 2024.</li>
+        <li>AISTS and insidethegames on Milano-Cortina 2026 venues and budget.</li>
+        <li>Barcelona City Council (June 2024) via Euronews and The Olive Press; Barcelona Global (2022).</li>
+        <li>dpa (2026), “Olympia in München: Wer profitiert und wer zahlt?”.</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--gold-l);border-color:var(--gold-b)">
+      <p style="margin:0;font-size:14px"><b>A note on the figures.</b> Economic-impact numbers are estimates produced by the host cities themselves and are labelled as such. Where published figures disagree — as with London's affordable housing — we show the range rather than choosing one.</p>
+    </div>
+  </section>
+
+  <footer>
+    Built for C-2-2 Event Management · Chair of Sport Governance and Event Management<br>University of Bayreuth · Winter semester 2026/27
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------- storage */
+var store = {
+  get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+  set: function(k,v){ try { window.localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+};
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ---------------------------------------------------------------- nav */
+var TABS = [
+  ["1","Sort the legacy","s2"],["2","Reuse or ruin?","s3"],
+  ["3","Guess the number","s4"],["4","Case study","s5"],["5","Our answer","s6"],["6","Sources","s7"]
+];
+var nav = document.getElementById("nav");
+TABS.forEach(function(t){
+  var b = document.createElement("button");
+  b.innerHTML = '<span class="n">'+esc(t[0])+'</span>'+esc(t[1]);
+  b.onclick = function(){ show(t[2]); };
+  b.dataset.target = t[2];
+  nav.appendChild(b);
+});
+function show(id){
+  var secs = document.querySelectorAll("section");
+  for (var i=0;i<secs.length;i++) secs[i].classList.toggle("on", secs[i].id===id);
+  var bs = nav.querySelectorAll("button");
+  for (var j=0;j<bs.length;j++) bs[j].setAttribute("aria-current", bs[j].dataset.target===id ? "true":"false");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+show("s2");
+
+/* ---------------------------------------------------------------- 1 verdict */
+(function(){
+  var btns = document.querySelectorAll("#s1 .opt");
+  for (var i=0;i<btns.length;i++){
+    btns[i].onclick = function(){
+      for (var k=0;k<btns.length;k++) btns[k].classList.remove("sel");
+      this.classList.add("sel");
+      document.getElementById("r1").classList.add("on");
+      document.getElementById("keep1").style.display = "block";
+      var f = document.querySelectorAll("#r1 .fill");
+      setTimeout(function(){ for (var m=0;m<f.length;m++) f[m].style.width = f[m].dataset.w + "%"; }, 60);
+    };
+  }
+})();
+
+/* ---------------------------------------------------------------- 2 cube */
+var CUBE = [
+  { t:"The Munich U-Bahn and S-Bahn network",
+    h:"Opened 1971/72. Construction was compressed from 14 years to roughly 6½.",
+    a:["planned","positive","tangible"],
+    e:"Munich already wanted an underground railway; the Games set the deadline. Planned, positive and physical — the one sub-cube of eight that bid books actually evaluate.",
+    s:"Schütz (2016); Streppelhoff (2022)." },
+  { t:"A specialised competition venue in Athens with no operator after 2004",
+    h:"Athens also delivered ring roads, light rail and two metro lines that are still in daily use.",
+    a:["planned","negative","tangible"],
+    e:"The construction went exactly to plan. The after-use did not. Good urban development and bad after-use can happen in the same Games.",
+    s:"Essex & Chalkley (1998); Müller (2015)." },
+  { t:"How Germany was seen abroad after the 2006 World Cup",
+    h:"The “Sommermärchen”. No significant new city was built.",
+    a:["either","positive","intangible"],
+    e:"Some of the image work was deliberate, but the scale of the shift — and the change in how Germans saw themselves — was in nobody's plan. A textbook Preuss soft structure, and arguably worth more than any stadium.",
+    s:"Preuss (2007) on image and emotion as soft structures." },
+  { t:"Barcelona's housing market in 2024",
+    h:"Visitors rose from about 1.7 million a year before the Games to about 12 million by 2019.",
+    a:["unplanned","either","either"],
+    e:"Nobody planned this in 1986, and nothing went wrong — the plan worked, and kept working, for 32 years. Whether it is positive depends entirely on whether you own property there. Its causes are intangible; its effects on rents are very tangible. If you argued for a different answer, you were doing the exercise correctly.",
+    s:"Barcelona Global (2022); Barcelona City Council (2024) via Euronews." },
+  { t:"The Cortina Sliding Centre",
+    h:"€118 million, built against the IOC's advice for the 2026 Winter Games.",
+    a:["planned","either","tangible"],
+    e:"Deliberately planned, and defended by the organisers as preserving Italy's sliding tradition. Shortly after the Games it suffered damage leading to a temporary closure, with repair costs estimated at over €1 million. Whether that counts as negative is exactly the argument.",
+    s:"AISTS; Jreij (2026), citing Corriere della Sera." },
+  { t:"Olympiapark München GmbH, the company that still runs the 1972 site",
+    h:"225.9 million registered visits since 1972; 5.3 million in 2024.",
+    a:["either","positive","intangible"],
+    e:"An institution, not a building. It holds the operating know-how that Athens never had. This is the kind of soft structure that decides whether the hard structures survive.",
+    s:"Olympiapark München GmbH." },
+  { t:"The terrorist attack on the Israeli team in 1972",
+    h:"Eleven Israeli athletes and coaches and a German police officer were killed.",
+    a:["unplanned","negative","intangible"],
+    e:"The hardest case, and the reason Preuss's definition is deliberately neutral. No infrastructure account balances it, and it is part of what those Games left behind. A definition that only counts benefits — like the IOC's — cannot see it at all.",
+    s:"Preuss (2007); Streppelhoff (2022)." },
+  { t:"The Theresienwiese kept clear all year for 16 days of Oktoberfest",
+    h:"34.5 hectares of open ground near the centre of Munich.",
+    a:["planned","either","tangible"],
+    e:"A hallmark event does not build — it reserves. The permanent cost is a claim on scarce inner-city land in one of Germany's most expensive housing markets. Benefit or cost depends on what else that land could be.",
+    s:"Landeshauptstadt München / muenchen.de." }
+];
+var AXES = [["planned","unplanned"],["positive","negative"],["tangible","intangible"]];
+var i2 = 0, pick2 = [null,null,null], checked2 = false, score2 = 0;
+
+function render2(){
+  var it = CUBE[i2];
+  document.getElementById("p2").textContent = "Item " + (i2+1) + " of " + CUBE.length;
+  document.getElementById("q2").textContent = it.t;
+  document.getElementById("h2").textContent = it.h;
+  var box = document.getElementById("ax2"); box.innerHTML = "";
+  AXES.forEach(function(ax, ai){
+    var row = document.createElement("div");
+    row.className = "opts two";
+    row.style.marginBottom = "8px";
+    ax.forEach(function(opt){
+      var b = document.createElement("button");
+      b.className = "opt"; b.textContent = opt;
+      b.onclick = function(){
+        if (checked2) return;
+        pick2[ai] = opt;
+        var sib = row.querySelectorAll(".opt");
+        for (var z=0;z<sib.length;z++) sib[z].classList.remove("sel");
+        b.classList.add("sel");
+        document.getElementById("n2").disabled = pick2.indexOf(null) !== -1;
+      };
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  });
+  var r = document.getElementById("r2"); r.classList.remove("on"); r.innerHTML = "";
+  checked2 = false; pick2 = [null,null,null];
+  var n = document.getElementById("n2");
+  n.textContent = "Check"; n.disabled = true;
+}
+document.getElementById("n2").onclick = function(){
+  var it = CUBE[i2];
+  if (!checked2){
+    checked2 = true;
+    var rows = document.getElementById("ax2").children;
+    var right = 0;
+    for (var ai=0; ai<3; ai++){
+      var want = it.a[ai];
+      var bs = rows[ai].querySelectorAll(".opt");
+      for (var z=0;z<bs.length;z++){
+        var v = bs[z].textContent;
+        bs[z].classList.remove("sel");
+        if (want === "either"){ if (v === pick2[ai]) bs[z].classList.add("ok"); }
+        else if (v === want) bs[z].classList.add("ok");
+        else if (v === pick2[ai]) bs[z].classList.add("no");
+      }
+      if (want === "either" || pick2[ai] === want) right++;
+    }
+    score2 += right;
+    var r = document.getElementById("r2");
+    r.innerHTML = "<b>" + right + " of 3.</b> " + esc(it.e) +
+                  '<span class="src">' + esc(it.s) + "</span>";
+    r.classList.add("on");
+    this.textContent = (i2 === CUBE.length-1) ? "See total" : "Next item";
+  } else {
+    if (i2 === CUBE.length-1){
+      document.getElementById("c2").innerHTML =
+        '<div class="score"><div class="big">' + score2 + " / " + (CUBE.length*3) + '</div><p>Items where “either” was accepted counted as correct for whatever you chose — those are the ones worth arguing about.</p></div>' +
+        '<p style="font-size:14.5px;margin:0">Preuss\'s point: most bid books evaluate one sub-cube out of eight — the planned, positive, tangible one. You just worked through the other seven.</p>';
+    } else { i2++; render2(); }
+  }
+};
+render2();
+
+/* ---------------------------------------------------------------- 3 venues */
+var VEN = [
+  { t:"Olympiastadion, Munich 1972", h:"Frei Otto's tent roof. Built on a former airfield and rubble dump.",
+    a:0, e:"Still in regular use. The Olympic Park is an operating events venue run by Olympiapark München GmbH, with 5.3 million registered visits in 2024 — its best result in twenty years.",
+    s:"Olympiapark München GmbH." },
+  { t:"Olympic Village, Munich 1972", h:"A men's village of high-rise blocks and a low-rise women's village.",
+    a:1, e:"Converted, exactly as planned before the Games: the women's village into student housing, the men's village into private flats. Around 1,800 people still live in the former press city.",
+    s:"Streppelhoff (2022); Schrödel (2020)." },
+  { t:"Montjuïc, Barcelona 1992", h:"The Olympic Stadium and the Sant Jordi Arena.",
+    a:0, e:"Still in regular use — refurbished and hosting sport, commercial and musical events. Barcelona's venues are not the problem with Barcelona's legacy.",
+    s:"Solanellas, Ferrand & Camps (2019)." },
+  { t:"A specialised competition venue, Athens 2004", h:"Athens also built ring roads, light rail and two metro lines.",
+    a:2, e:"Largely unused. Highly specialised, with no credible operator afterwards — while the transport infrastructure from the same Games is still used every day. Good development and bad after-use, in one Games.",
+    s:"Essex & Chalkley (1998); Müller (2015)." },
+  { t:"Athletes' Village, Paris 2024", h:"Built in Seine-Saint-Denis, the poorest department in mainland France.",
+    a:1, e:"Converted to housing, as designed from the outset. But the social-housing share fell from an initial target of around 40 % to roughly 20 % — the physical conversion succeeded, the affordability commitment did not.",
+    s:"France 24 (2025); IOC (2026); Hyphen (2025)." },
+  { t:"Cortina Sliding Centre, 2026", h:"€118 million, built against the IOC's advice. Over 90 % of the Games' other venues were existing or temporary.",
+    a:3, e:"Damaged and temporarily closed. Shortly after the Games the new track suffered damage that led to a closure and cancelled national events, with immediate repair costs estimated at over €1 million.",
+    s:"AISTS; Jreij (2026), citing Corriere della Sera." }
+];
+var VOPT = ["Still in regular use","Converted to another use","Largely unused","Damaged, closed or replaced"];
+var i3 = 0, score3 = 0, checked3 = false;
+
+function render3(){
+  var it = VEN[i3];
+  document.getElementById("p3").textContent = "Venue " + (i3+1) + " of " + VEN.length;
+  document.getElementById("q3").textContent = it.t;
+  document.getElementById("h3").textContent = it.h;
+  var box = document.getElementById("o3"); box.innerHTML = "";
+  VOPT.forEach(function(o, oi){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = o;
+    b.onclick = function(){
+      if (checked3) return;
+      checked3 = true;
+      var bs = box.querySelectorAll(".opt");
+      for (var z=0;z<bs.length;z++){
+        if (z === it.a) bs[z].classList.add("ok");
+        else if (z === oi) bs[z].classList.add("no");
+      }
+      if (oi === it.a) score3++;
+      var r = document.getElementById("r3");
+      r.innerHTML = "<b>" + (oi === it.a ? "Correct." : "Not quite.") + "</b> " + esc(it.e) +
+                    '<span class="src">' + esc(it.s) + "</span>";
+      r.classList.add("on");
+      document.getElementById("n3").disabled = false;
+    };
+    box.appendChild(b);
+  });
+  document.getElementById("r3").classList.remove("on");
+  var n = document.getElementById("n3");
+  n.disabled = true;
+  n.textContent = (i3 === VEN.length-1) ? "See result" : "Next venue";
+  checked3 = false;
+}
+document.getElementById("n3").onclick = function(){
+  if (i3 === VEN.length-1){
+    document.getElementById("c3").innerHTML =
+      '<div class="score"><div class="big">' + score3 + " / " + VEN.length + '</div><p>What predicts survival</p></div>' +
+      '<p style="font-size:14.5px;margin:0">It is not how famous the venue is, and it is not how much it cost — the Cortina track cost €118 million. What predicts survival is whether somebody had a credible operator and a credible second use lined up <b>before</b> the event.</p>';
+  } else { i3++; render3(); }
+};
+render3();
+
+/* ---------------------------------------------------------------- 4 numbers */
+var NUM = [
+  { q:"How many people visited the Oktoberfest in 2026?", h:"16 days on the Theresienwiese.",
+    lo:2, hi:12, step:0.1, val:7.4, fmt:function(v){ return v.toFixed(1) + " million"; },
+    e:"7.4 million — a record. The previous year was about 6.5 million, and the Oide Wiesn alone drew 447,000 paying visitors.",
+    s:"Landeshauptstadt München, preliminary final report, 04.10.2026." },
+  { q:"How many people attend the Bayreuth Festival in a year?", h:"Roughly six weeks, one opera house.",
+    lo:10, hi:500, step:5, val:50, fmt:function(v){ return Math.round(v).toLocaleString("en-GB") + " visitors"; },
+    e:"About 50,000 — roughly 0.7 % of the Oktoberfest's attendance. And yet the festival defines this city's name, its international reputation and its summer economy. Visitor numbers are a weak proxy for what an event is worth to a place.",
+    s:"Bayreuther Festspiele, Magazin 2026." },
+  { q:"Gross tourism turnover for the city of Bayreuth in a year?", h:"The whole city, not only the festival weeks. 2023 data.",
+    lo:50, hi:1000, step:5, val:328.7, fmt:function(v){ return "€" + (Math.round(v*10)/10).toFixed(1) + " million"; },
+    e:"€328.7 million, on about 6.6 million day trips and 545,000 overnight stays. 40.3 % falls to hospitality, 30 % to retail and almost 22 % to services, with roughly €30.3 million in VAT and income tax.",
+    s:"“Wirtschaftsfaktor Tourismus für Bayreuth”, commissioned by Bayreuth Marketing & Tourismus GmbH; reported by Bayreuther Tagblatt, 2026." },
+  { q:"What does the City of Munich estimate the Oktoberfest is worth?", h:"Total economic effect, 2026 forecast.",
+    lo:0.3, hi:4, step:0.01, val:1.597, fmt:function(v){ return "€" + v.toFixed(2) + " billion"; },
+    e:"€1.597 billion — but read it carefully. It is a forecast published in July 2026 that assumed 6.7 million visitors; actual attendance was 7.4 million. Only about 39 % of it is spent on the festival grounds: €688 million goes to accommodation and restaurants in the city.",
+    s:"Landeshauptstadt München, Referat für Arbeit und Wirtschaft, 20.07.2026." }
+];
+var i4 = 0, revealed4 = false;
+function render4(){
+  var it = NUM[i4];
+  document.getElementById("p4").textContent = "Question " + (i4+1) + " of " + NUM.length;
+  document.getElementById("q4").textContent = it.q;
+  document.getElementById("h4").textContent = it.h;
+  var sl = document.getElementById("sl4");
+  sl.min = it.lo; sl.max = it.hi; sl.step = it.step;
+  sl.value = (it.lo + it.hi) / 2;
+  sl.disabled = false;
+  document.getElementById("lo4").textContent = it.fmt(it.lo);
+  document.getElementById("hi4").textContent = it.fmt(it.hi);
+  document.getElementById("v4").textContent = it.fmt(parseFloat(sl.value));
+  sl.oninput = function(){ document.getElementById("v4").textContent = it.fmt(parseFloat(sl.value)); };
+  document.getElementById("r4").classList.remove("on");
+  var n = document.getElementById("n4"); n.textContent = "Reveal";
+  revealed4 = false;
+}
+document.getElementById("n4").onclick = function(){
+  var it = NUM[i4];
+  if (!revealed4){
+    revealed4 = true;
+    var guess = parseFloat(document.getElementById("sl4").value);
+    document.getElementById("sl4").disabled = true;
+    var off = Math.abs(guess - it.val) / it.val * 100;
+    var verdict = off < 10 ? "Very close." : off < 35 ? "In the right region." : "A long way off.";
+    document.getElementById("v4").textContent = it.fmt(it.val);
+    document.getElementById("r4").innerHTML =
+      "<b>" + verdict + "</b> You said " + esc(it.fmt(guess)) + ". The answer is <b>" + esc(it.fmt(it.val)) + "</b>. " +
+      esc(it.e) + '<span class="src">' + esc(it.s) + "</span>";
+    document.getElementById("r4").classList.add("on");
+    this.textContent = (i4 === NUM.length-1) ? "Done" : "Next question";
+  } else {
+    if (i4 === NUM.length-1){ show("s5"); }
+    else { i4++; render4(); }
+  }
+};
+render4();
+
+/* ---------------------------------------------------------------- 5 case study */
+var GROUPS = [
+  { n:"GROUP 1", c:"var(--teal)", h:"Visitors",
+    p:"How does Munich capture the tourism benefit of the Games without ending up where Barcelona is in 2024?" },
+  { n:"GROUP 2", c:"var(--blue)", h:"Investors",
+    p:"How does Munich attract capital into the new quarter without the public paying for private gain — Müller's fourth symptom?" },
+  { n:"GROUP 3", c:"var(--brick)", h:"Residents & workforce",
+    p:"What must these Games deliver for the people already living here — and how do you stop the affordable share being revised down, as in London and Paris?" }
+];
+(function(){
+  var pick = document.getElementById("gpick"), brief = document.getElementById("gbrief");
+  GROUPS.forEach(function(g, gi){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = g.n + " · " + g.h;
+    b.onclick = function(){
+      var bs = pick.querySelectorAll(".opt");
+      for (var z=0;z<bs.length;z++) bs[z].classList.remove("sel");
+      b.classList.add("sel");
+      brief.innerHTML = '<div class="grp" style="border-color:' + g.c + ';margin-top:14px">' +
+        '<span class="tag" style="background:' + g.c + '">' + esc(g.n) + '</span>' +
+        "<h4>" + esc(g.h) + "</h4><p>" + esc(g.p) + "</p></div>";
+      store.set("etup.group", String(gi));
+    };
+    pick.appendChild(b);
+    if (store.get("etup.group") === String(gi)) setTimeout(function(){ b.click(); }, 0);
+  });
+})();
+
+/* notes, saved locally on this device only */
+(function(){
+  var msg = document.getElementById("savemsg"), tmr = null;
+  ["t1","t2","t3"].forEach(function(id){
+    var el = document.getElementById(id);
+    var prev = store.get("etup." + id);
+    if (prev) el.value = prev;
+    el.addEventListener("input", function(){
+      var ok = store.set("etup." + id, el.value);
+      msg.textContent = ok ? "Saved on this device" : "";
+      clearTimeout(tmr);
+      tmr = setTimeout(function(){ msg.textContent = ""; }, 1600);
+    });
+  });
+})();
+
+/* timer */
+(function(){
+  var TOTAL = 300, left = TOTAL, on = false, iv = null;
+  var box = document.getElementById("tm"), cl = document.getElementById("clock");
+  var st = document.getElementById("tstart"), rs = document.getElementById("treset");
+  function paint(){
+    var m = Math.floor(left/60), s = left % 60;
+    cl.textContent = m + ":" + (s<10 ? "0"+s : s);
+    box.classList.toggle("warn", left <= 60 && left > 0);
+    box.classList.toggle("done", left === 0);
+  }
+  function tick(){
+    left--;
+    if (left <= 0){ left = 0; stop(); st.textContent = "Time"; }
+    paint();
+  }
+  function stop(){ clearInterval(iv); iv = null; on = false; }
+  st.onclick = function(){
+    if (left === 0) return;
+    if (on){ stop(); st.textContent = "Resume"; }
+    else { on = true; st.textContent = "Pause"; iv = setInterval(tick, 1000); }
+  };
+  rs.onclick = function(){ stop(); left = TOTAL; st.textContent = "Start"; paint(); };
+  paint();
+})();
+</script>
+</body>
+</html>
